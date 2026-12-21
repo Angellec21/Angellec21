@@ -4,12 +4,11 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**4. zapateria-catalogo-web** (HTML/CSS/JS) — día 5 de ~6 entregado el 2026-12-21. Último commit `797501b`. Bundle en `labs/entregas/zapateria-catalogo-web.bundle` con el día 5 (pendiente de publicar por el Mac; el push directo fue rechazado).
+**5. erp-pymes-api** (Node.js/Express) — por empezar. El repo todavía no existe en GitHub: el día 1 se entregará por bundle en `labs/entregas/erp-pymes-api.bundle` y el Mac creará el repo.
 
-- Hecho: catálogo con 16 modelos de ejemplo (Calzados Piraí, Santa Cruz), filtros, búsqueda y orden con estado en la URL; panel de filtros plegable en celulares; ficha de producto con galería, elección de talla, relacionados y pedido por WhatsApp; carrito de varios pares con total en Bs; SEO local (JSON-LD de tienda, productos y migas, URL canónica, Open Graph, sitemap/robots, 404) y flujo de GitHub Pages; CI y README. 78 pruebas.
-- Falta: CHANGELOG, versión 1.0.0 y notas de la release (día 6).
-- Para activar GitHub Pages (una vez, Angel o el Mac): Settings → Pages → Source "GitHub Actions" y variable de Actions `PUBLICAR_PAGES=true` (o `gh api -X POST repos/Angellec21/zapateria-catalogo-web/pages -f build_type=workflow` y `gh api -X POST repos/Angellec21/zapateria-catalogo-web/actions/variables -f name=PUBLICAR_PAGES -f value=true`). Sin eso, el flujo se omite sin marcar error.
-- Pendiente del Mac: los repos de farmacia-pos-api, boutique-inventario y licoreria-pos no tienen ninguna etiqueta de versión al 2026-12-16, así que sus releases v1.0.0 siguen sin crearse (las notas están en `labs/entregas/*.release.md`).
+- zapateria-catalogo-web quedó terminado el 2026-12-21 (v1.0.0, último commit `d1a48f6`). Los días 5 y 6 están en `labs/entregas/zapateria-catalogo-web.bundle`, pendientes de publicar por el Mac (el push directo fue rechazado), junto con su release v1.0.0 (`labs/entregas/zapateria-catalogo-web.release.md`).
+- Para activar GitHub Pages en zapateria-catalogo-web (una vez, Angel o el Mac): Settings → Pages → Source "GitHub Actions" y variable de Actions `PUBLICAR_PAGES=true` (o `gh api -X POST repos/Angellec21/zapateria-catalogo-web/pages -f build_type=workflow` y `gh api -X POST repos/Angellec21/zapateria-catalogo-web/actions/variables -f name=PUBLICAR_PAGES -f value=true`). Sin eso, el flujo se omite sin marcar error.
+- El push directo a los repos de proyectos sigue rechazado: la tarea solo tiene acceso a Angellec21/Angellec21. Para arreglarlo hay que agregar los 12 repos de proyectos a la tarea programada (desde un chat nuevo en claude.ai).
 
 ## Bitácora
 
@@ -70,6 +69,8 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 - 2026-12-16 (zapateria-catalogo-web, día 3): el Mac aún no había publicado el día 2 (`origin/main` = `37e482c`, ancestro del bundle); se continuó desde el bundle. Commits: `f9224cc` feat: carrito de varios pares con control de stock y total en Bs; `86d11cb` feat: página del carrito con entrega y pedido por WhatsApp (guardado en el navegador, sincronizado entre pestañas); `1673ea1` docs: README actualizado. 50 pruebas pasando y HTML válido (probado en navegador a 1200, 390 y 320 px, sin errores de consola ni desborde). Bundle actualizado con días 2 y 3. README de perfil: descripción con carrito y 50 pruebas.
 - 2026-12-18 (zapateria-catalogo-web, día 4): el Mac aún no había publicado los días 2 y 3 (`origin/main` = `37e482c`, ancestro del bundle); se continuó desde el bundle. Commits: `780edcd` feat: galería de fotos por modelo (vistas lateral, desde arriba y de la suela; campo opcional `galeria`; miniaturas con flechas del teclado); `1cbc578` feat: panel de filtros plegable en celulares (contador de filtros activos, "Ver N modelos", Escape devuelve el foco; sin JS o en escritorio siempre visibles); `45c5c47` docs: README actualizado. 56 pruebas pasando y HTML válido (probado en navegador a 1200 y 390 px y sin JavaScript, sin errores de consola ni desborde). Bundle actualizado con días 2, 3 y 4. README de perfil: descripción con galería, filtros plegables y 56 pruebas.
 - 2026-12-21 (zapateria-catalogo-web, día 5): `origin/main` ya tenía los días 2–4 (`45c5c47`, publicados por el Mac). Commits: `64290a3` feat: datos estructurados para Google (ShoeStore con dirección, ubicación y horario; Product con precio en BOB y disponibilidad; migas; URL canónica sin talla; noindex en fichas inexistentes; imagen 1200x630 para compartir); `017bb15` feat: preparación para GitHub Pages (flujo pages.yml que se omite hasta activarse con `PUBLICAR_PAGES`, sitemap.xml y robots.txt generados con `npm run seo`, Open Graph, 404 propia, carrito con noindex); `797501b` docs: README actualizado. 78 pruebas pasando y HTML válido (probado en navegador servido bajo `/zapateria-catalogo-web/` como en Pages, a 1200 y 390 px, sin errores de consola ni desborde). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle. README de perfil: descripción con SEO, Pages y 78 pruebas.
+- 2026-12-21 (ejecución adicional pedida por Angel): las releases v1.0.0 de farmacia-pos-api, boutique-inventario y licoreria-pos ya están creadas (etiquetas `v1.0.0` comprobadas en `158f9a7`, `e28ebc8` y `f9af304`) y, según Angel, los temas de los repos ya están aplicados. Se quita ese pendiente.
+- 2026-12-21 (zapateria-catalogo-web, día 6, final): se continuó desde el día 5 aún no publicado (`origin/main` = `45c5c47`, ancestro). Commits: `9c28a8e` docs: versión 1.0.0 con CHANGELOG (y package.json en 1.0.0); `d1a48f6` docs: README final de la versión 1.0.0 (insignia de versión, resumen de los datos de ejemplo, roadmap con próximas ideas). 78 pruebas pasando y HTML válido. El push directo fue rechazado otra vez: se entregó por bundle (días 5 y 6). Notas de la release en `labs/entregas/zapateria-catalogo-web.release.md`. **zapateria-catalogo-web terminado (v1.0.0).** README de perfil: marcado como Terminado.
 
 ## Lista de proyectos
 
@@ -78,8 +79,8 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 | 1 | farmacia-pos-api | Terminado |
 | 2 | boutique-inventario | Terminado |
 | 3 | licoreria-pos | Terminado |
-| 4 | zapateria-catalogo-web | En desarrollo |
-| 5 | erp-pymes-api | Pendiente |
+| 4 | zapateria-catalogo-web | Terminado |
+| 5 | erp-pymes-api | Siguiente |
 | 6 | ferreteria-stock | Pendiente |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
@@ -90,6 +91,7 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyectos terminados
 
-- [farmacia-pos-api](https://github.com/Angellec21/farmacia-pos-api) — v1.0.0 (2026-10-21), 92 pruebas, último commit `158f9a7`. Release pendiente de crear por el Mac con `labs/entregas/farmacia-pos-api.release.md`.
-- [boutique-inventario](https://github.com/Angellec21/boutique-inventario) — v1.0.0 (2026-10-29), 139 pruebas, último commit `e28ebc8`. Release pendiente de crear por el Mac con `labs/entregas/boutique-inventario.release.md`.
-- [licoreria-pos](https://github.com/Angellec21/licoreria-pos) — v1.0.0 (2026-11-06), 84 pruebas, último commit `f9af304`. Release pendiente de crear por el Mac con `labs/entregas/licoreria-pos.release.md`.
+- [farmacia-pos-api](https://github.com/Angellec21/farmacia-pos-api) — v1.0.0 (2026-10-21), 92 pruebas, último commit `158f9a7`. Release v1.0.0 publicada.
+- [boutique-inventario](https://github.com/Angellec21/boutique-inventario) — v1.0.0 (2026-10-29), 139 pruebas, último commit `e28ebc8`. Release v1.0.0 publicada.
+- [licoreria-pos](https://github.com/Angellec21/licoreria-pos) — v1.0.0 (2026-11-06), 84 pruebas, último commit `f9af304`. Release v1.0.0 publicada.
+- [zapateria-catalogo-web](https://github.com/Angellec21/zapateria-catalogo-web) — v1.0.0 (2026-12-21), 78 pruebas, último commit `d1a48f6`. Días 5–6 y release pendientes de publicar por el Mac con el bundle y `labs/entregas/zapateria-catalogo-web.release.md`.
