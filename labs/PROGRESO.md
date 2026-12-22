@@ -4,10 +4,10 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**5. erp-pymes-api** (Node.js/Express) — día 1 de ~6 hecho (2026-12-21). El repo ya existe en GitHub (`251797a` Initial commit, creado por el Mac), pero el push directo fue rechazado: los commits del día 1 están en `labs/entregas/erp-pymes-api.bundle` (último commit `f37fca7`) para que el Mac los publique. Temas en `labs/entregas/erp-pymes-api.topics`.
+**5. erp-pymes-api** (Node.js/Express) — día 2 de ~6 hecho (2026-12-22). El repo existe en GitHub pero solo con `251797a` Initial commit: el push directo fue rechazado otra vez, así que los días 1 y 2 están en `labs/entregas/erp-pymes-api.bundle` (último commit `5401281`) para que el Mac los publique. Temas en `labs/entregas/erp-pymes-api.topics`.
 
-- Hecho: proveedores y clientes, compras al contado/crédito, cuentas por pagar con pagos parciales, antigüedad de saldos, CI y README (40 pruebas).
-- Falta: facturación a clientes con cuentas por cobrar y cobranzas; usuarios y roles con JWT; reportes del dueño (flujo de caja proyectado, compras/ventas por período); persistencia en archivo y datos de ejemplo; v1.0.0.
+- Hecho: proveedores y clientes, compras al contado/crédito, cuentas por pagar con pagos parciales, antigüedad de saldos, CI y README (día 1); facturación a clientes con débito fiscal 13 %, libro de ventas, cuentas por cobrar con cobranzas y bloqueo de crédito a morosos (día 2). 55 pruebas.
+- Falta: usuarios y roles (admin, contador, vendedor) con JWT; reportes del dueño (flujo de caja proyectado, compras/ventas por período); persistencia en archivo y datos de ejemplo; v1.0.0.
 - zapateria-catalogo-web quedó terminado (v1.0.0, último commit `d1a48f6`). Los días 5 y 6 están en `labs/entregas/zapateria-catalogo-web.bundle`, pendientes de publicar por el Mac, junto con su release v1.0.0 (`labs/entregas/zapateria-catalogo-web.release.md`).
 - Para activar GitHub Pages en zapateria-catalogo-web (una vez, Angel o el Mac): Settings → Pages → Source "GitHub Actions" y variable de Actions `PUBLICAR_PAGES=true` (o `gh api -X POST repos/Angellec21/zapateria-catalogo-web/pages -f build_type=workflow` y `gh api -X POST repos/Angellec21/zapateria-catalogo-web/actions/variables -f name=PUBLICAR_PAGES -f value=true`). Sin eso, el flujo se omite sin marcar error.
 - El push directo a los repos de proyectos sigue rechazado: la tarea solo tiene acceso a Angellec21/Angellec21. Para arreglarlo hay que agregar los 12 repos de proyectos a la tarea programada (desde un chat nuevo en claude.ai).
@@ -74,6 +74,7 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 - 2026-12-21 (ejecución adicional pedida por Angel): las releases v1.0.0 de farmacia-pos-api, boutique-inventario y licoreria-pos ya están creadas (etiquetas `v1.0.0` comprobadas en `158f9a7`, `e28ebc8` y `f9af304`) y, según Angel, los temas de los repos ya están aplicados. Se quita ese pendiente.
 - 2026-12-21 (zapateria-catalogo-web, día 6, final): se continuó desde el día 5 aún no publicado (`origin/main` = `45c5c47`, ancestro). Commits: `9c28a8e` docs: versión 1.0.0 con CHANGELOG (y package.json en 1.0.0); `d1a48f6` docs: README final de la versión 1.0.0 (insignia de versión, resumen de los datos de ejemplo, roadmap con próximas ideas). 78 pruebas pasando y HTML válido. El push directo fue rechazado otra vez: se entregó por bundle (días 5 y 6). Notas de la release en `labs/entregas/zapateria-catalogo-web.release.md`. **zapateria-catalogo-web terminado (v1.0.0).** README de perfil: marcado como Terminado.
 - 2026-12-21 (erp-pymes-api, día 1): base sobre `251797a` (Initial commit ya publicado por el Mac). Commits: `5553b9c` feat: directorio de proveedores y clientes con NIT y días de crédito (incluye CI y LICENSE a nombre de Angel); `0d1c48c` feat: compras a proveedores con cuentas por pagar y pagos parciales; `1ad3a78` feat: antigüedad de saldos por pagar para el dueño; `f37fca7` docs: README con el problema de negocio, arquitectura y uso. 40 pruebas pasando (probado también con el servidor levantado). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle + `.topics`. README de perfil: erp-pymes-api "En desarrollo" (enlace e insignia cuando el Mac publique) y restaurante-comandas como "Próximamente".
+- 2026-12-22 (erp-pymes-api, día 2): el Mac aún no había publicado el día 1 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `614ecc2` refactor: validación de ítems compartida entre compras y facturas; `85981e8` feat: facturación a clientes con cuentas por cobrar (número correlativo, descuento, débito fiscal 13 %, bloqueo de crédito con cuentas vencidas salvo autorización, libro de ventas, anulación); `2b55411` feat: endpoints `/facturas`, `/facturas/libro-ventas` y `/cuentas-por-cobrar`; `5401281` docs: README actualizado. 55 pruebas pasando (probado también con el servidor levantado). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 y 2). README de perfil: descripción con facturación y 55 pruebas.
 
 ## Lista de proyectos
 
@@ -83,7 +84,7 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 | 2 | boutique-inventario | Terminado |
 | 3 | licoreria-pos | Terminado |
 | 4 | zapateria-catalogo-web | Terminado |
-| 5 | erp-pymes-api | En desarrollo (día 1) |
+| 5 | erp-pymes-api | En desarrollo (día 2) |
 | 6 | ferreteria-stock | Siguiente |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
