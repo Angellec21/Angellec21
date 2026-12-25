@@ -4,10 +4,10 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**5. erp-pymes-api** (Node.js/Express) — día 4 de ~6 hecho (2026-12-24). El repo existe en GitHub pero solo con `251797a` Initial commit: el push directo fue rechazado otra vez, así que los días 1 a 4 están en `labs/entregas/erp-pymes-api.bundle` (último commit `5ac212b`) para que el Mac los publique. Temas en `labs/entregas/erp-pymes-api.topics`.
+**5. erp-pymes-api** (Node.js/Express) — día 5 de ~6 hecho (2026-12-25). El repo existe en GitHub pero solo con `251797a` Initial commit: el push directo fue rechazado otra vez, así que los días 1 a 5 están en `labs/entregas/erp-pymes-api.bundle` (último commit `195dbc9`) para que el Mac los publique. Temas en `labs/entregas/erp-pymes-api.topics`.
 
-- Hecho: proveedores y clientes, compras al contado/crédito, cuentas por pagar con pagos parciales, antigüedad de saldos, CI y README (día 1); facturación a clientes con débito fiscal 13 %, libro de ventas, cuentas por cobrar con cobranzas y bloqueo de crédito a morosos (día 2); usuarios con roles admin/contador/vendedor, JWT, permisos por rol en toda la API (día 3); reportes del dueño: resumen de ventas/compras/caja por día o mes y flujo de caja proyectado por semanas con alertas (día 4). 89 pruebas.
-- Falta: persistencia en archivo y datos de ejemplo de una pyme de Santa Cruz; v1.0.0.
+- Hecho: proveedores y clientes, compras al contado/crédito, cuentas por pagar con pagos parciales, antigüedad de saldos, CI y README (día 1); facturación a clientes con débito fiscal 13 %, libro de ventas, cuentas por cobrar con cobranzas y bloqueo de crédito a morosos (día 2); usuarios con roles admin/contador/vendedor, JWT, permisos por rol en toda la API (día 3); reportes del dueño: resumen de ventas/compras/caja por día o mes y flujo de caja proyectado por semanas con alertas (día 4); guardado en archivo JSON con escritura atómica y recuperación al reiniciar (día 5). 105 pruebas.
+- Falta: datos de ejemplo de una pyme de Santa Cruz (`npm run seed`); v1.0.0 con CHANGELOG y notas de la release.
 - zapateria-catalogo-web quedó terminado (v1.0.0, último commit `d1a48f6`). Los días 5 y 6 están en `labs/entregas/zapateria-catalogo-web.bundle`, pendientes de publicar por el Mac, junto con su release v1.0.0 (`labs/entregas/zapateria-catalogo-web.release.md`).
 - Para activar GitHub Pages en zapateria-catalogo-web (una vez, Angel o el Mac): Settings → Pages → Source "GitHub Actions" y variable de Actions `PUBLICAR_PAGES=true` (o `gh api -X POST repos/Angellec21/zapateria-catalogo-web/pages -f build_type=workflow` y `gh api -X POST repos/Angellec21/zapateria-catalogo-web/actions/variables -f name=PUBLICAR_PAGES -f value=true`). Sin eso, el flujo se omite sin marcar error.
 - El push directo a los repos de proyectos sigue rechazado: la tarea solo tiene acceso a Angellec21/Angellec21. Para arreglarlo hay que agregar los 12 repos de proyectos a la tarea programada (desde un chat nuevo en claude.ai).
@@ -79,6 +79,8 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 - 2026-12-24 (erp-pymes-api, día 4): el Mac aún no había publicado los días 1 a 3 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `9cedae8` feat: reportes del dueño (resumen del período por día o mes separando lo facturado del movimiento de caja, ranking de clientes y proveedores; flujo de caja semanal con criterio prudente: vencido por pagar en la semana 1, vencido por cobrar solo si se pide; alertas de saldo negativo); `ab6020a` feat: endpoints `/reportes/resumen` y `/reportes/flujo-caja` (solo admin y contador); `5ac212b` docs: README actualizado. 89 pruebas pasando (probado también con el servidor levantado). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 4). README de perfil: descripción con reportes y 89 pruebas.
 
+- 2026-12-25 (erp-pymes-api, día 5): el Mac aún no había publicado los días 1 a 4 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `352fc24` feat: exportar e importar el estado de cada servicio (copias validadas, todo o nada, solo hash de contraseñas, siempre un admin activo); `195ad65` feat: persistencia en archivo JSON con escritura atómica (temporal + fsync + renombrar, permisos 0600, rechaza archivos dañados/de otra app/de otro esquema sin tocarlos); `1538a63` feat: la API guarda cada cambio antes de responder y recupera los datos al reiniciar (`ERP_DATOS`, por defecto `data/erp.json`; 500 si el disco falla; archivo dañado detiene el arranque); `195dbc9` docs: README actualizado. 105 pruebas pasando (probado también con el servidor real: alta, reinicio y recuperación; archivo dañado). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 5). README de perfil: descripción con guardado en archivo y 105 pruebas.
+
 ## Lista de proyectos
 
 | # | Proyecto | Estado |
@@ -87,7 +89,7 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 | 2 | boutique-inventario | Terminado |
 | 3 | licoreria-pos | Terminado |
 | 4 | zapateria-catalogo-web | Terminado |
-| 5 | erp-pymes-api | En desarrollo (día 4) |
+| 5 | erp-pymes-api | En desarrollo (día 5) |
 | 6 | ferreteria-stock | Siguiente |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
