@@ -4,10 +4,9 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**5. erp-pymes-api** (Node.js/Express) — día 5 de ~6 hecho (2026-12-25). El repo existe en GitHub pero solo con `251797a` Initial commit: el push directo fue rechazado otra vez, así que los días 1 a 5 están en `labs/entregas/erp-pymes-api.bundle` (último commit `195dbc9`) para que el Mac los publique. Temas en `labs/entregas/erp-pymes-api.topics`.
+**6. ferreteria-stock** (Python) — siguiente, sin empezar (día 1 en la próxima ejecución). Repo aún no creado en GitHub: el Mac debe crearlo.
 
-- Hecho: proveedores y clientes, compras al contado/crédito, cuentas por pagar con pagos parciales, antigüedad de saldos, CI y README (día 1); facturación a clientes con débito fiscal 13 %, libro de ventas, cuentas por cobrar con cobranzas y bloqueo de crédito a morosos (día 2); usuarios con roles admin/contador/vendedor, JWT, permisos por rol en toda la API (día 3); reportes del dueño: resumen de ventas/compras/caja por día o mes y flujo de caja proyectado por semanas con alertas (día 4); guardado en archivo JSON con escritura atómica y recuperación al reiniciar (día 5). 105 pruebas.
-- Falta: datos de ejemplo de una pyme de Santa Cruz (`npm run seed`); v1.0.0 con CHANGELOG y notas de la release.
+- **erp-pymes-api terminado (v1.0.0, 2026-12-28)**, pero el repo en GitHub sigue solo con `251797a` Initial commit: el push directo fue rechazado otra vez, así que los días 1 a 6 están en `labs/entregas/erp-pymes-api.bundle` (último commit `5b76d73`) junto con `erp-pymes-api.release.md` y `.topics`, pendientes de publicar por el Mac. En el README de perfil queda sin enlace hasta que se publique.
 - zapateria-catalogo-web quedó terminado (v1.0.0, último commit `d1a48f6`). Los días 5 y 6 están en `labs/entregas/zapateria-catalogo-web.bundle`, pendientes de publicar por el Mac, junto con su release v1.0.0 (`labs/entregas/zapateria-catalogo-web.release.md`).
 - Para activar GitHub Pages en zapateria-catalogo-web (una vez, Angel o el Mac): Settings → Pages → Source "GitHub Actions" y variable de Actions `PUBLICAR_PAGES=true` (o `gh api -X POST repos/Angellec21/zapateria-catalogo-web/pages -f build_type=workflow` y `gh api -X POST repos/Angellec21/zapateria-catalogo-web/actions/variables -f name=PUBLICAR_PAGES -f value=true`). Sin eso, el flujo se omite sin marcar error.
 - El push directo a los repos de proyectos sigue rechazado: la tarea solo tiene acceso a Angellec21/Angellec21. Para arreglarlo hay que agregar los 12 repos de proyectos a la tarea programada (desde un chat nuevo en claude.ai).
@@ -81,6 +80,8 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 - 2026-12-25 (erp-pymes-api, día 5): el Mac aún no había publicado los días 1 a 4 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `352fc24` feat: exportar e importar el estado de cada servicio (copias validadas, todo o nada, solo hash de contraseñas, siempre un admin activo); `195ad65` feat: persistencia en archivo JSON con escritura atómica (temporal + fsync + renombrar, permisos 0600, rechaza archivos dañados/de otra app/de otro esquema sin tocarlos); `1538a63` feat: la API guarda cada cambio antes de responder y recupera los datos al reiniciar (`ERP_DATOS`, por defecto `data/erp.json`; 500 si el disco falla; archivo dañado detiene el arranque); `195dbc9` docs: README actualizado. 105 pruebas pasando (probado también con el servidor real: alta, reinicio y recuperación; archivo dañado). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 5). README de perfil: descripción con guardado en archivo y 105 pruebas.
 
+- 2026-12-28 (erp-pymes-api, día 6, final): el Mac aún no había publicado los días 1 a 5 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `81c127a` feat: generador de datos de ejemplo de una pyme de Santa Cruz (Distribuidora Monte Grande S.R.L., 4 proveedores, 8 clientes, 3 usuarios demo; simula 90 días hábiles con las operaciones reales: facturas, compras, cobranzas, pagos y anulaciones; cliente moroso con crédito autorizado, cliente que paga en dos partes, proveedor pagado con atraso; determinista por fecha y semilla); `ec4a037` feat: `npm run seed` (escribe `ERP_DATOS` con la persistencia atómica, no pisa un archivo existente sin `--forzar`, `--hoy=` para fecha fija); `5b76d73` docs: versión 1.0.0 con CHANGELOG y README final. 120 pruebas pasando (probado también con el servidor real cargando el archivo del seed). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 6). Notas de la release en `labs/entregas/erp-pymes-api.release.md`. **erp-pymes-api terminado (v1.0.0).** README de perfil: marcado como Terminado.
+
 ## Lista de proyectos
 
 | # | Proyecto | Estado |
@@ -89,7 +90,7 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 | 2 | boutique-inventario | Terminado |
 | 3 | licoreria-pos | Terminado |
 | 4 | zapateria-catalogo-web | Terminado |
-| 5 | erp-pymes-api | En desarrollo (día 5) |
+| 5 | erp-pymes-api | Terminado |
 | 6 | ferreteria-stock | Siguiente |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
@@ -104,3 +105,4 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 - [boutique-inventario](https://github.com/Angellec21/boutique-inventario) — v1.0.0 (2026-10-29), 139 pruebas, último commit `e28ebc8`. Release v1.0.0 publicada.
 - [licoreria-pos](https://github.com/Angellec21/licoreria-pos) — v1.0.0 (2026-11-06), 84 pruebas, último commit `f9af304`. Release v1.0.0 publicada.
 - [zapateria-catalogo-web](https://github.com/Angellec21/zapateria-catalogo-web) — v1.0.0 (2026-12-21), 78 pruebas, último commit `d1a48f6`. Días 5–6 y release pendientes de publicar por el Mac con el bundle y `labs/entregas/zapateria-catalogo-web.release.md`.
+- [erp-pymes-api](https://github.com/Angellec21/erp-pymes-api) — v1.0.0 (2026-12-28), 120 pruebas, último commit `5b76d73`. Días 1–6 y release pendientes de publicar por el Mac con el bundle y `labs/entregas/erp-pymes-api.release.md`.
