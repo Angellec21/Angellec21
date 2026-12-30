@@ -4,9 +4,9 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**6. ferreteria-stock** (Python) — día 1 hecho (2026-12-29), último commit `7019cb2`. El repo ya existe en GitHub pero solo con `2d71448` Initial commit: el push directo fue rechazado (repo fuera de las fuentes de la sesión), así que el día 1 está en `labs/entregas/ferreteria-stock.bundle` + `.topics`, pendiente de publicar por el Mac. En el README de perfil figura "En desarrollo" sin enlace hasta que se publique.
+**6. ferreteria-stock** (Python) — día 2 hecho (2026-12-30), último commit `4dbd9c7`. El repo ya existe en GitHub pero solo con `2d71448` Initial commit: el push directo fue rechazado otra vez (repo fuera de las fuentes de la sesión), así que los días 1 y 2 están en `labs/entregas/ferreteria-stock.bundle` + `.topics`, pendientes de publicar por el Mac. En el README de perfil figura "En desarrollo" sin enlace hasta que se publique.
 
-Falta: reportes en Excel con pandas/openpyxl (kardex, valorización, alertas, pedido por proveedor), importación desde CSV/Excel, línea de comandos, guardado de datos, ferretería de ejemplo de Santa Cruz, reporte de rotación y v1.0.0.
+Falta: importación desde CSV/Excel, línea de comandos (`ferreteria alertas`, `ferreteria reporte`), guardado de datos, ferretería de ejemplo de Santa Cruz, reporte de rotación y v1.0.0.
 
 Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha publicado nada desde el 2026-12-21):
 - erp-pymes-api terminado (v1.0.0): GitHub sigue en `251797a` Initial commit; días 1 a 6 en `labs/entregas/erp-pymes-api.bundle` (último `5b76d73`) con `erp-pymes-api.release.md` y `.topics`.
@@ -86,6 +86,8 @@ Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha public
 - 2026-12-28 (erp-pymes-api, día 6, final): el Mac aún no había publicado los días 1 a 5 (`origin/main` = `251797a`, ancestro del bundle); se continuó desde el bundle. Commits: `81c127a` feat: generador de datos de ejemplo de una pyme de Santa Cruz (Distribuidora Monte Grande S.R.L., 4 proveedores, 8 clientes, 3 usuarios demo; simula 90 días hábiles con las operaciones reales: facturas, compras, cobranzas, pagos y anulaciones; cliente moroso con crédito autorizado, cliente que paga en dos partes, proveedor pagado con atraso; determinista por fecha y semilla); `ec4a037` feat: `npm run seed` (escribe `ERP_DATOS` con la persistencia atómica, no pisa un archivo existente sin `--forzar`, `--hoy=` para fecha fija); `5b76d73` docs: versión 1.0.0 con CHANGELOG y README final. 120 pruebas pasando (probado también con el servidor real cargando el archivo del seed). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 6). Notas de la release en `labs/entregas/erp-pymes-api.release.md`. **erp-pymes-api terminado (v1.0.0).** README de perfil: marcado como Terminado.
 
 - 2026-12-29 (ferreteria-stock, día 1): base sobre `2d71448` (Initial commit ya publicado por el Mac). Commits: `da64bec` feat: catálogo y kardex valorado por costo promedio ponderado (unidades de ferretería, ventas fraccionadas con Decimal, ajustes por conteo físico con motivo, sin stock negativo, orden cronológico; incluye CI con Python 3.11–3.13 y LICENSE a nombre de Angel); `14748e1` feat: alertas de reposición (consumo real de 30 días, niveles agotado/crítico/bajo, cantidad sugerida redondeada al múltiplo de compra, pedido por proveedor con costo en Bs); `d71690c` fix: cantidad sugerida sin notación científica (salía "2E+2"; lo detectó el ejemplo del README); `7019cb2` docs: README con problema de negocio, arquitectura, uso verificado y roadmap. 43 pruebas pasando (también con instalación limpia en venv). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle + `.topics`. README de perfil: ferreteria-stock "En desarrollo" (enlace cuando el Mac publique) y distribuidora-catalogo-web como "Próximamente".
+- 2026-12-30 (ferreteria-stock, día 2): el Mac aún no había publicado el día 1 (`origin/main` = `2d71448`, ancestro del bundle); se continuó desde el bundle. Commits: `ff23bf1` feat: reportes del dueño como tablas de pandas (kardex por producto/período, valorización a costo y a precio de venta con margen, total cuadrado con el saldo del kardex, resumen por categoría con participación %, alertas y pedido); `66df551` feat: libro Excel con openpyxl (`exportar_reporte()`: hojas Resumen, Valorización, Alertas coloreadas por nivel, Pedido con subtotal por proveedor y Kardex; formatos en Bs, fechas dd/mm/aaaa, filtros, paneles fijos, impresión horizontal); `4dbd9c7` docs: README actualizado (ejemplo verificado). 61 pruebas pasando; el libro se revisó convertido a PDF con LibreOffice. Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 y 2). README de perfil: descripción con reporte en Excel y 61 pruebas.
+
 
 ## Lista de proyectos
 
@@ -96,7 +98,7 @@ Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha public
 | 3 | licoreria-pos | Terminado |
 | 4 | zapateria-catalogo-web | Terminado |
 | 5 | erp-pymes-api | Terminado |
-| 6 | ferreteria-stock | En desarrollo (día 1) |
+| 6 | ferreteria-stock | En desarrollo (día 2) |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
 | 9 | rrhh-planillas-api | Pendiente |
