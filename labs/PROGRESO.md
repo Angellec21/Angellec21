@@ -4,9 +4,9 @@ Archivo de estado del plan diario de proyectos. Lo actualiza la tarea programada
 
 ## Proyecto actual
 
-**6. ferreteria-stock** (Python) — día 2 hecho (2026-12-30), último commit `4dbd9c7`. El repo ya existe en GitHub pero solo con `2d71448` Initial commit: el push directo fue rechazado otra vez (repo fuera de las fuentes de la sesión), así que los días 1 y 2 están en `labs/entregas/ferreteria-stock.bundle` + `.topics`, pendientes de publicar por el Mac. En el README de perfil figura "En desarrollo" sin enlace hasta que se publique.
+**6. ferreteria-stock** (Python) — día 3 hecho (2026-12-31), último commit `8a60f58`. El repo ya existe en GitHub pero solo con `2d71448` Initial commit: el push directo fue rechazado otra vez (repo fuera de las fuentes de la sesión), así que los días 1 a 3 están en `labs/entregas/ferreteria-stock.bundle` + `.topics`, pendientes de publicar por el Mac. En el README de perfil figura "En desarrollo" sin enlace hasta que se publique.
 
-Falta: importación desde CSV/Excel, línea de comandos (`ferreteria alertas`, `ferreteria reporte`), guardado de datos, ferretería de ejemplo de Santa Cruz, reporte de rotación y v1.0.0.
+Falta: línea de comandos (`ferreteria importar`, `ferreteria alertas`, `ferreteria reporte`), ferretería de ejemplo de Santa Cruz, reporte de rotación y v1.0.0.
 
 Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha publicado nada desde el 2026-12-21):
 - erp-pymes-api terminado (v1.0.0): GitHub sigue en `251797a` Initial commit; días 1 a 6 en `labs/entregas/erp-pymes-api.bundle` (último `5b76d73`) con `erp-pymes-api.release.md` y `.topics`.
@@ -87,7 +87,7 @@ Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha public
 
 - 2026-12-29 (ferreteria-stock, día 1): base sobre `2d71448` (Initial commit ya publicado por el Mac). Commits: `da64bec` feat: catálogo y kardex valorado por costo promedio ponderado (unidades de ferretería, ventas fraccionadas con Decimal, ajustes por conteo físico con motivo, sin stock negativo, orden cronológico; incluye CI con Python 3.11–3.13 y LICENSE a nombre de Angel); `14748e1` feat: alertas de reposición (consumo real de 30 días, niveles agotado/crítico/bajo, cantidad sugerida redondeada al múltiplo de compra, pedido por proveedor con costo en Bs); `d71690c` fix: cantidad sugerida sin notación científica (salía "2E+2"; lo detectó el ejemplo del README); `7019cb2` docs: README con problema de negocio, arquitectura, uso verificado y roadmap. 43 pruebas pasando (también con instalación limpia en venv). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle + `.topics`. README de perfil: ferreteria-stock "En desarrollo" (enlace cuando el Mac publique) y distribuidora-catalogo-web como "Próximamente".
 - 2026-12-30 (ferreteria-stock, día 2): el Mac aún no había publicado el día 1 (`origin/main` = `2d71448`, ancestro del bundle); se continuó desde el bundle. Commits: `ff23bf1` feat: reportes del dueño como tablas de pandas (kardex por producto/período, valorización a costo y a precio de venta con margen, total cuadrado con el saldo del kardex, resumen por categoría con participación %, alertas y pedido); `66df551` feat: libro Excel con openpyxl (`exportar_reporte()`: hojas Resumen, Valorización, Alertas coloreadas por nivel, Pedido con subtotal por proveedor y Kardex; formatos en Bs, fechas dd/mm/aaaa, filtros, paneles fijos, impresión horizontal); `4dbd9c7` docs: README actualizado (ejemplo verificado). 61 pruebas pasando; el libro se revisó convertido a PDF con LibreOffice. Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 y 2). README de perfil: descripción con reporte en Excel y 61 pruebas.
-
+- 2026-12-31 (ferreteria-stock, día 3): el Mac aún no había publicado los días 1 y 2 (`origin/main` = `2d71448`, ancestro del bundle); se continuó desde el bundle. Commits: `7ec2f92` feat: guardado del inventario en archivo JSON verificado (escritura atómica con temporal + fsync + reemplazo; al cargar se reaplica cada movimiento con las reglas del kardex y se compara con el saldo guardado, si no cuadra se rechaza el archivo entero; montos como texto); `543a362` feat: importar catálogo y movimientos desde CSV o Excel (todo o nada con errores por fila como en Excel, encabezados con sinónimos y sin tildes, números `4,35`/`1.234,50`/`Bs 62`, fechas dd/mm/aaaa o de Excel, CSV con `;` o `,` en UTF-8/Latin-1, movimientos aplicados por fecha sobre una copia; plantillas en `plantillas/`); `8a60f58` docs: README actualizado (ejemplo verificado). 83 pruebas pasando (también con `-W error`). Push directo rechazado (repo fuera de las fuentes de la sesión): entregado por bundle (días 1 a 3). README de perfil: descripción con importación, guardado y 83 pruebas.
 
 ## Lista de proyectos
 
@@ -98,7 +98,7 @@ Pendientes de publicar por el Mac (la tarea "Preparar repos en Mac" no ha public
 | 3 | licoreria-pos | Terminado |
 | 4 | zapateria-catalogo-web | Terminado |
 | 5 | erp-pymes-api | Terminado |
-| 6 | ferreteria-stock | En desarrollo (día 2) |
+| 6 | ferreteria-stock | En desarrollo (día 3) |
 | 7 | restaurante-comandas | Pendiente |
 | 8 | distribuidora-catalogo-web | Pendiente |
 | 9 | rrhh-planillas-api | Pendiente |
